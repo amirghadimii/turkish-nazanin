@@ -1,0 +1,70 @@
+name: Deploy to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Prepare static export (Pages has no server/API)
+        run: |
+          rm -rf src/app/api src/app/cart src/app/checkout src/app/my-account src/app/course
+          cat > next.config.ts <<'CFG'
+          import type { NextConfig } from "next";
+          const nextConfig: NextConfig = {
+            output: "export",
+            basePath: "/turkish-nazanin",
+            trailingSlash: true,
+            images: { unoptimized: true },
+          };
+          export default nextConfig;
+          CFG
+          python3 - <<'PY'
+          import pathlib, re
+          base = "https://amirghadimii.github.io/turkish-nazanin"
+          pathlib.Path("src/app/robots.ts").write_text(
+              'import type { MetadataRoute } from "next";\n'
+              'export const dynamic = "force-static";\n'
+              f'export default function robots(): MetadataRoute.Robots {{ return {{ rules: {{ userAgent: "*", allow: "/" }}, sitemap: "{base}/sitemap.xml" }}; }}\n')
+          s = pathlib.Path("src/app/sitemap.ts").read_text()
+          s = s.replace('import { headers } from "next/headers";\n', '')
+          s = re.sub(r'async function baseUrl\(\).*?\n', '', s, flags=re.S)
+          s = s.replace(
+              'export default async function sitemap(): Promise<MetadataRoute.Sitemap> {\n  const base = await baseUrl();',
+              f'export const dynamic = "force-static";\nexport default function sitemap(): MetadataRoute.Sitemap {{\n  const base = "{base}";')
+          pathlib.Path("src/app/sitemap.ts").write_text(s)
+          for p in pathlib.Path("src").rglob("*"):
+              if p.suffix in (".ts", ".tsx"):
+                  t = p.read_text()
+                  t2 = t.replace('"/nazanin.jpg"', '"/turkish-nazanin/nazanin.jpg"')
+                  if t2 != t:
+                      p.write_text(t2)
+          PY
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
