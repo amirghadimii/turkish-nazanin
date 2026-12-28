@@ -1,0 +1,3 @@
+import Link from "next/link";
+import { ArrowRight, SearchX } from "lucide-react";
+export default function NotFound() { return <main className="section section-soft" style={{ minHeight: "70vh", display: "grid", placeItems: "center" }}><div className="empty-state" style={{ maxWidth: 600, margin: "auto", background: "white" }}><SearchX size={55} /><h1>صفحه موردنظر پیدا نشد</h1><p>ممکن است نشانی تغییر کرده باشد. از صفحه اصلی یا فهرست دوره‌ها ادامه دهید.</p><div style={{ display: "flex", gap: 10, justifyContent: "center" }}><Link href="/" className="btn btn-primary"><ArrowRight size={16} /> صفحه اصلی</Link><Link href="/courses" className="btn btn-outline">مشاهده دوره‌ها</Link></div></div></main>; }
