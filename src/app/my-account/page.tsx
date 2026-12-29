@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "حساب کاربری" };
 
 export default async function AccountPage() {
   const user = await getCurrentUser();
-  if (!user) return <main><section className="section section-soft" style={{ minHeight: "70vh" }}><div className="container"><AuthForm /></div></section></main>;
+  if (!user || !db) return <main><section className="section section-soft" style={{ minHeight: "70vh" }}><div className="container"><AuthForm /></div></section></main>;
   const userOrders = await db.select().from(orders).where(eq(orders.phone, user.phone)).orderBy(desc(orders.createdAt));
   const itemRows = userOrders.length ? await db.select().from(orderItems).where(inArray(orderItems.orderId, userOrders.map((order) => order.id))) : [];
   const courseCount = itemRows.reduce((sum, item) => sum + item.quantity, 0);

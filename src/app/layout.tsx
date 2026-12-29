@@ -5,6 +5,7 @@ import "@fontsource-variable/vazirmatn";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { LanguageProvider } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   title: { default: "نازنین هستم | آموزش زبان ترکی استانبولی", template: "%s | ترکی با نازنین" },
@@ -14,11 +15,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   preconnect("https://www.instagram.com");
   return (
-    <html lang="fa" dir="rtl">
-      <body>
-        <SiteHeader />
-        {children}
-        <SiteFooter />
+    <html lang="fa" dir="rtl" suppressHydrationWarning>
+      <body suppressHydrationWarning>
+        <LanguageProvider>
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+        </LanguageProvider>
       </body>
     </html>
   );

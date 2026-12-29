@@ -19,6 +19,7 @@ export async function POST(request: Request) {
     const sessionId = (await cookies()).get("lingano_cart")?.value;
     const items = await readCart(sessionId);
     if (!items.length) return Response.json({ message: "سبد خرید خالی است؛ ابتدا یک دوره انتخاب کنید." }, { status: 400 });
+    if (!db) return Response.json({ message: "برای نهایی کردن ثبت‌نام در دایرکت @turkish_nazaniin پیام دهید." }, { status: 503 });
     const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
     const orderNumber = `LN-${Date.now().toString().slice(-7)}-${randomInt(100, 999)}`;
     const result = await db.transaction(async (tx) => {

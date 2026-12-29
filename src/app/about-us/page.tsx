@@ -1,16 +1,74 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Check, ChevronLeft } from "lucide-react";
+import { ArrowLeft, Award, Check, ChevronLeft, Compass, Globe2, HeartHandshake, Sparkles, Target, Zap } from "lucide-react";
 import { CourseCard } from "@/components/course-card";
 import { Reveal } from "@/components/reveal";
-import { courses, img } from "@/lib/data";
+import { courses } from "@/lib/data";
+import { T } from "@/lib/i18n";
 
 export const metadata: Metadata = { title: "درباره نازنین، مدرس ترکی استانبولی", description: "داستان، ماموریت، چشم‌انداز و ارزش‌های آموزش ترکی استانبولی با نازنین." };
 const values = [
-  { title: "کیفیت کم‌نقص", text: "محتوای آموزشی معتبر، ساختار حرفه‌ای، و تجربه کاربری عالی.", image: img("2025/04/Rank-star-Iconly-Pro-1.webp") },
-  { title: "تجربه انسانی و همدلانه", text: "رابطه‌ای صمیمی و پشتیبان با زبان‌آموزان، شبیه یک استاد همراه.", image: img("2025/04/Ai-Brain-Iconly-Pro-1.webp") },
-  { title: "نوآوری پیوسته", text: "استفاده از فناوری‌های نوین مانند هوش مصنوعی برای شخصی‌سازی مسیر یادگیری.", image: img("2025/04/Ai-Chip-Iconly-Pro-1.webp") },
-  { title: "یادگیری هدف‌محور", text: "تمرکز بر نتایج واقعی مانند قبولی در آزمون‌ها، بهبود مکالمه و موفقیت شغلی.", image: img("2025/04/Target-Iconly-Pro-1.webp") },
-  { title: "دسترسی بدون مرز", text: "امکان یادگیری برای تمام فارسی‌زبانان، بدون محدودیت مکانی و زمانی.", image: img("2025/02/Earth-Iconly-Pro.svg") },
+  { faTitle: "کیفیت کم‌نقص", trTitle: "Yüksek Kalite", faText: "محتوای آموزشی معتبر، ساختار حرفه‌ای، و تجربه کاربری عالی.", trText: "Güvenilir eğitim içeriği, profesyonel yapı ve akıcı öğrenme deneyimi.", Icon: Award },
+  { faTitle: "تجربه انسانی و همدلانه", trTitle: "Samimi & Destekleyici Yaklaşım", faText: "رابطه‌ای صمیمی و پشتیبان با زبان‌آموزان، شبیه یک استاد همراه.", trText: "Öğrencilerle sıcak, destekleyici ve rehberlik odaklı bir iletişim.", Icon: HeartHandshake },
+  { faTitle: "نوآوری پیوسته", trTitle: "Sürekli Yenilik", faText: "استفاده از متدهای نوین و ویدیوهای کوتاه برای شخصی‌سازی مسیر یادگیری.", trText: "Eğlenceli kısa videolar ve modern yöntemlerle kalıcı öğrenme.", Icon: Sparkles },
+  { faTitle: "یادگیری هدف‌محور", trTitle: "Hedef Odaklı Eğitim", faText: "تمرکز بر نتایج واقعی مانند قبولی در آزمون‌ها، بهبود مکالمه و موفقیت شغلی.", trText: "Sınav başarısı, doğal konuşma ve kariyer gelişimine odaklanan pratik dersler.", Icon: Target },
+  { faTitle: "دسترسی بدون مرز", trTitle: "Sınırsız Erişim", faText: "امکان یادگیری برای تمام زبان‌آموزان، بدون محدودیت مکانی و زمانی.", trText: "Dünyanın her yerinden online veya İstanbul'da yüz yüze katılım imkânı.", Icon: Globe2 },
 ];
-export default function AboutPage() { return <main><section className="page-hero"><div className="container"><div className="breadcrumbs"><Link href="/">خانه</Link><ChevronLeft size={13} /><span>درباره ما</span></div><h1>ترکی با نازنین، مسیر یادگیری هوشمند و کاربردی زبان</h1><p>ترکی با نازنین با بهره‌گیری از نوآوری، فناوری پیشرفته و محتوای علمی، زبان‌آموزی را به تجربه‌ای لذت‌بخش، مؤثر و متناسب با نیازهای روز تبدیل کرده است.</p></div></section><section className="section"><div className="container story-grid"><Reveal><img src={img("2025/04/Landing-3-33-scaled.webp")} alt="آکادمی زبان ترکی با نازنین" loading="lazy" decoding="async" /></Reveal><Reveal className="story-copy" delay={.1}><span className="eyebrow">داستان ما</span><h2>زبان، دریچه‌ای برای رشد و فرصت‌های تازه</h2><p>ما در ترکی با نازنین باور داریم که زبان، دریچه‌ای برای رشد فردی و پیشرفت حرفه‌ای است. این باور را با ترکیب دانایی و خلاقیت، در قالب تجربه‌ای نوین ارائه می‌دهیم.</p><p>ترکی با نازنین با استفاده از متدهای علمی، طراحی آموزشی هدفمند و پشتیبانی هوشمند، به زبان‌آموزان کمک می‌کند تا نه‌تنها زبان جدیدی بیاموزند، بلکه مسیر زندگی‌شان را دگرگون کنند.</p></Reveal></div></section><section className="section section-soft" style={{ paddingTop: 65, paddingBottom: 65 }}><div className="container learning-grid"><Reveal className="value-card"><img src={img("2025/02/Icon-1.png")} alt="" style={{ width: 50 }} loading="lazy" decoding="async" /><h3>ماموریت ما</h3><p>خلق تحول از طریق نوآوری در یادگیری زبان؛ تبدیل فرآیند یادگیری به تجربه‌ای الهام‌بخش، کاربردی و دسترس‌پذیر برای همه.</p></Reveal><Reveal className="value-card" delay={.1}><img src={img("2025/02/Icon-2.png")} alt="" style={{ width: 50 }} loading="lazy" decoding="async" /><h3>چشم‌انداز ما</h3><p>تبدیل یادگیری زبان برای همه به تجربه‌ای سرگرم‌کننده، مؤثر و در دسترس و گشودن درهای فرصت‌های جدید برای زبان‌آموزان.</p></Reveal></div></section><section className="section"><div className="container"><Reveal className="section-heading"><span className="eyebrow">آنچه به آن باور داریم</span><h2>ارزش‌های ما</h2></Reveal><div className="values-grid">{values.map((value, index) => <Reveal key={value.title} delay={index * .07}><article className="value-card" style={{ height: "100%" }}><img src={value.image} alt="" loading="lazy" decoding="async" /><h3>{value.title}</h3><p>{value.text}</p></article></Reveal>)}</div></div></section><section className="section section-soft"><div className="container story-grid"><Reveal className="story-copy"><span className="eyebrow">چرا ترکی با نازنین؟</span><h2>ترکی با نازنین فقط یک آموزشگاه زبان نیست؛ یک تجربه است.</h2><ul className="check-list"><li><Check /><span><strong>آموزش مدرن و علمی:</strong> یادگیری با متد Active Learning و گیمیفیکیشن برای ماندگاری بیشتر.</span></li><li><Check /><span><strong>یادگیری شخصی‌سازی‌شده:</strong> مسیر ویژه هر زبان‌آموز بر اساس هدف، سطح و سبک یادگیری.</span></li><li><Check /><span><strong>فناوری در خدمت یادگیری:</strong> از هوش مصنوعی تا پنل تعاملی و ابزارهای تمرین روزانه.</span></li><li><Check /><span><strong>پشتیبانی واقعی:</strong> اساتید و پشتیبانان حرفه‌ای در تمام مراحل همراه شما هستند.</span></li></ul><Link href="/courses" className="btn btn-primary" style={{ marginTop: 25 }}>شروع یادگیری <ArrowLeft size={16} /></Link></Reveal><Reveal delay={.1}><img src={img("2025/05/Image-12.png")} alt="چرا ترکی با نازنین" loading="lazy" decoding="async" /></Reveal></div></section><section className="section"><div className="container"><div className="section-heading"><h2>دوره‌های آموزشی ترکی با نازنین</h2><p>مسیر یادگیری متناسب با هدف خود را انتخاب کنید.</p></div><div className="course-grid">{courses.slice(0, 3).map((course) => <CourseCard course={course} key={course.slug} />)}</div></div></section></main>; }
+export default function AboutPage() {
+  return (
+    <main>
+      <section className="page-hero">
+        <div className="container">
+          <div className="breadcrumbs"><Link href="/"><T fa="خانه" tr="Ana Sayfa" /></Link><ChevronLeft size={13} className="dir-flip" /><span><T fa="درباره نازنین" tr="Hakkımda" /></span></div>
+          <h1><T fa="ترکی با نازنین، مسیر یادگیری هوشمند و کاربردی زبان" tr="Nazanin ile Türkçe — Akıllı ve Pratik Öğrenme Yolu" /></h1>
+          <p><T fa="ترکی با نازنین با بهره‌گیری از متدهای عملی، ویدیوهای فان و محتوای واقعی، زبان‌آموزی را به تجربه‌ای لذت‌بخش و مؤثر تبدیل کرده است." tr="Eğlenceli videolar, gerçek günlük cümleler ve pratik yöntemlerle İstanbul Türkçesini keyifli ve etkili şekilde öğrenin." /></p>
+        </div>
+      </section>
+      <section className="section">
+        <div className="container story-grid">
+          <Reveal><img src="/sections/method-online-istanbul.jpg" alt="آکادمی زبان ترکی با نازنین" width={800} height={450} loading="lazy" decoding="async" /></Reveal>
+          <Reveal className="story-copy" delay={.1}>
+            <span className="eyebrow"><T fa="داستان ما" tr="Hikayemiz" /></span>
+            <h2><T fa="زبان، دریچه‌ای برای رشد و فرصت‌های تازه" tr="Dil, Yeni Fırsatlara Açılan Bir Kapıdır" /></h2>
+            <p><T fa="ما در ترکی با نازنین باور داریم که زبان، دریچه‌ای برای رشد فردی و پیشرفت حرفه‌ای است. این باور را با ترکیب دانایی و خلاقیت، در قالب تجربه‌ای نوین ارائه می‌دهیم." tr="Nazanin ile Türkçe'de dilin hem kişisel gelişim hem de Türkiye'de yeni fırsatlar için en güçlü anahtar olduğuna inanıyoruz." /></p>
+            <p><T fa="نازنین با مدارک تومر و TTC و تجربه شخصی یادگیری سریع ترکی استانبولی، مسیر عملی مکالمه واقعی را به زبان‌آموزان آموزش می‌دهد." tr="TÖMER ve TTC sertifikalı eğitmen Nazanin, kendi hızlı öğrenme deneyimini pratik konuşma odaklı derslerle paylaşıyor." /></p>
+          </Reveal>
+        </div>
+      </section>
+      <section className="section section-soft" style={{ paddingTop: 65, paddingBottom: 65 }}>
+        <div className="container learning-grid">
+          <Reveal className="value-card"><span className="eco-icon"><Zap size={24} /></span><h3><T fa="ماموریت ما" tr="Misyonumuz" /></h3><p><T fa="تبدیل فرآیند یادگیری ترکی استانبولی به تجربه‌ای الهام‌بخش، کاربردی و دسترس‌پذیر برای همه." tr="İstanbul Türkçesini öğrenme sürecini herkes için keyifli, pratik ve ulaşılabilir hâle getirmek." /></p></Reveal>
+          <Reveal className="value-card" delay={.1}><span className="eco-icon"><Compass size={24} /></span><h3><T fa="چشم‌انداز ما" tr="Vizyonumuz" /></h3><p><T fa="کمک به زبان‌آموزان برای صحبت کردن روان و با اعتمادبه‌نفس در سفر، زندگی و کار در ترکیه." tr="Öğrencilerin Türkiye'de seyahat, günlük yaşam ve iş hayatında özgüvenle ve akıcı şekilde konuşmasını sağlamak." /></p></Reveal>
+        </div>
+      </section>
+      <section className="section">
+        <div className="container">
+          <Reveal className="section-heading"><span className="eyebrow"><T fa="آنچه به آن باور داریم" tr="Değerlerimiz" /></span><h2><T fa="ارزش‌های ما" tr="Temel İlkelerimiz" /></h2></Reveal>
+          <div className="values-grid">{values.map((value, index) => <Reveal key={value.faTitle} delay={index * .07}><article className="value-card" style={{ height: "100%" }}><span className="eco-icon"><value.Icon size={24} /></span><h3><T fa={value.faTitle} tr={value.trTitle} /></h3><p><T fa={value.faText} tr={value.trText} /></p></article></Reveal>)}</div>
+        </div>
+      </section>
+      <section className="section section-soft">
+        <div className="container story-grid">
+          <Reveal className="story-copy">
+            <span className="eyebrow"><T fa="چرا ترکی با نازنین؟" tr="Neden Nazanin ile Türkçe?" /></span>
+            <h2><T fa="ترکی با نازنین فقط یک کلاس نیست؛ یک مسیر واقعی مکالمه است." tr="Sadece bir kurs değil; gerçek konuşma deneyimi." /></h2>
+            <ul className="check-list">
+              <li><Check /><span><strong><T fa="آموزش مدرن و کاربردی:" tr="Modern ve Pratik Metot:" /></strong> <T fa="یادگیری با ویدیوهای فان، Shadowing و جمله‌های واقعی." tr="Eğlenceli videolar, Shadowing tekniği ve günlük ifadelerle kalıcı öğrenme." /></span></li>
+              <li><Check /><span><strong><T fa="یادگیری متناسب با هدف:" tr="Hedefe Uygun Plan:" /></strong> <T fa="از سفر و زندگی در استانبول تا مکالمه بیزینسی." tr="Seyahat ve İstanbul yaşamından iş Türkçesine kadar özel içerikler." /></span></li>
+              <li><Check /><span><strong><T fa="آنلاین و حضوری:" tr="Online & Yüz Yüze:" /></strong> <T fa="امکان شرکت در کلاس‌های آنلاین یا حضوری در استانبول." tr="Dünyanın her yerinden online ya da İstanbul'da yüz yüze sınıflar." /></span></li>
+              <li><Check /><span><strong><T fa="پشتیبانی واقعی:" tr="Gerçek Rehberlik:" /></strong> <T fa="اصلاح اشتباه‌های رایج و همراهی مستقیم مدرس." tr="Yaygın hataların düzeltilmesi ve eğitmenden doğrudan geri bildirim." /></span></li>
+            </ul>
+            <Link href="/courses" className="btn btn-primary" style={{ marginTop: 25 }}><T fa="شروع یادگیری" tr="Öğrenmeye Başla" /> <ArrowLeft size={16} className="dir-flip" /></Link>
+          </Reveal>
+          <Reveal delay={.1}><img src="/courses/turkish-inperson-20.jpg" alt="چرا ترکی با نازنین" width={800} height={450} loading="lazy" decoding="async" /></Reveal>
+        </div>
+      </section>
+      <section className="section">
+        <div className="container">
+          <div className="section-heading"><h2><T fa="دوره‌های آموزشی ترکی با نازنین" tr="Nazanin ile Türkçe Kursları" /></h2><p><T fa="مسیر یادگیری متناسب با هدف خود را انتخاب کنید." tr="Hedefinize en uygun eğitim yolunu seçin." /></p></div>
+          <div className="course-grid">{courses.slice(0, 3).map((course) => <CourseCard course={course} key={course.slug} />)}</div>
+        </div>
+      </section>
+    </main>
+  );
+}

@@ -1,15 +1,18 @@
 "use client";
 
-import { ArrowLeft, CheckCircle2, Send } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Send } from "lucide-react";
 import { FormEvent, useState } from "react";
 import { usePathname } from "next/navigation";
+import { useLang } from "@/lib/i18n";
 
 type Props = { source?: string; dark?: boolean; footer?: boolean; showMessage?: boolean; title?: string };
 
 export function ConsultationForm({ source = "website", dark = false, footer = false, showMessage = false }: Props) {
   const pathname = usePathname();
+  const { isTr } = useLang();
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const DirArrow = isTr ? ArrowRight : ArrowLeft;
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -20,11 +23,11 @@ export function ConsultationForm({ source = "website", dark = false, footer = fa
     try {
       const response = await fetch("/api/consultations", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, source }) });
       const result = await response.json() as { message?: string };
-      if (!response.ok) throw new Error(result.message || "ارسال درخواست انجام نشد.");
+      if (!response.ok) throw new Error(result.message || (isTr ? "Talebiniz gönderilemedi." : "ارسال درخواست انجام نشد."));
       form.reset();
-      setStatus({ type: "success", text: result.message || "درخواست شما ثبت شد." });
+      setStatus({ type: "success", text: isTr ? "Talebiniz alındı, en kısa sürede size ulaşacağız." : (result.message || "درخواست شما ثبت شد.") });
     } catch (error) {
-      setStatus({ type: "error", text: error instanceof Error ? error.message : "خطایی رخ داد؛ دوباره تلاش کنید." });
+      setStatus({ type: "error", text: error instanceof Error ? error.message : (isTr ? "Bir hata oluştu; lütfen tekrar deneyin." : "خطایی رخ داد؛ دوباره تلاش کنید.") });
     } finally {
       setPending(false);
     }
@@ -34,24 +37,31 @@ export function ConsultationForm({ source = "website", dark = false, footer = fa
   if (footer) return (
     <form onSubmit={submit} className="footer-lead-form">
       <div className="footer-lead-fields">
-        <input name="name" required minLength={3} placeholder="نام و نام خانوادگی" aria-label="نام و نام خانوادگی" />
-        <input name="phone" type="tel" required inputMode="tel" autoComplete="tel" placeholder="شماره تماس" aria-label="شماره تماس" />
-        <input name="email" type="email" placeholder="ایمیل (اختیاری)" aria-label="ایمیل" />
+        <input name="name" required minLength={3} placeholder={isTr ? "Ad Soyad" : "نام و نام خانوادگی"} aria-label={isTr ? "Ad Soyad" : "نام و نام خانوادگی"} />
+        <input name="phone" type="tel" required inputMode="tel" autoComplete="tel" placeholder={isTr ? "Telefon numarası" : "شماره تماس"} aria-label={isTr ? "Telefon numarası" : "شماره تماس"} />
+        <input name="email" type="email" placeholder={isTr ? "E-posta (isteğe bağlı)" : "ایمیل (اختیاری)"} aria-label={isTr ? "E-posta" : "ایمیل"} />
       </div>
-      <button className="btn btn-primary" disabled={pending}>{pending ? <span className="spinner" /> : <Send size={15} />} درخواست تماس</button>
+      <button className="btn btn-primary" disabled={pending}>{pending ? <span className="spinner" /> : <Send size={15} />} {isTr ? "Arama Talep Et" : "درخواست تماس"}</button>
       {status && <p className={`footer-form-status ${status.type}`} role={status.type === "error" ? "alert" : "status"}>{status.type === "success" && <CheckCircle2 size={14} />} {status.text}</p>}
     </form>
   );
 
   return (
     <form onSubmit={submit} className="form-grid">
-      <div className="field"><label htmlFor={`name-${source}`}>نام و نام خانوادگی *</label><input id={`name-${source}`} name="name" required minLength={3} autoComplete="name" placeholder="نام خود را وارد کنید" /></div>
-      <div className="field"><label htmlFor={`phone-${source}`}>شماره همراه *</label><input id={`phone-${source}`} name="phone" type="tel" required inputMode="tel" autoComplete="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" style={{ direction: "ltr", textAlign: "right" }} /></div>
-      <div className="field"><label htmlFor={`email-${source}`}>ایمیل</label><input id={`email-${source}`} name="email" type="email" autoComplete="email" placeholder="example@email.com" style={{ direction: "ltr", textAlign: "right" }} /></div>
-      <div className="field"><label htmlFor={`topic-${source}`}>موضوع مشاوره</label><select id={`topic-${source}`} name="topic" defaultValue="انتخاب دوره"><option>انتخاب دوره</option><option>مکالمه ۱۰ جلسه‌ای آنلاین</option><option>کلاس حضوری استانبول</option><option>ترکی بیزینسی</option><option>پکیج‌های آموزشی</option><option>پشتیبانی</option></select></div>
-      {showMessage && <div className="field full"><label htmlFor={`message-${source}`}>پیام شما</label><textarea id={`message-${source}`} name="message" placeholder="سؤال یا توضیحات خود را بنویسید..." /></div>}
+      <div className="field"><label htmlFor={`name-${source}`}>{isTr ? "Ad Soyad *" : "نام و نام خانوادگی *"}</label><input id={`name-${source}`} name="name" required minLength={3} autoComplete="name" placeholder={isTr ? "Adınızı yazın" : "نام خود را وارد کنید"} /></div>
+      <div className="field"><label htmlFor={`phone-${source}`}>{isTr ? "Telefon Numarası *" : "شماره همراه *"}</label><input id={`phone-${source}`} name="phone" type="tel" required inputMode="tel" autoComplete="tel" placeholder={isTr ? "+90 5xx xxx xx xx" : "۰۹۱۲۳۴۵۶۷۸۹"} style={{ direction: "ltr", textAlign: isTr ? "left" : "right" }} /></div>
+      <div className="field"><label htmlFor={`email-${source}`}>{isTr ? "E-posta" : "ایمیل"}</label><input id={`email-${source}`} name="email" type="email" autoComplete="email" placeholder="example@email.com" style={{ direction: "ltr", textAlign: isTr ? "left" : "right" }} /></div>
+      <div className="field"><label htmlFor={`topic-${source}`}>{isTr ? "Danışmanlık Konusu" : "موضوع مشاوره"}</label><select id={`topic-${source}`} name="topic" defaultValue={isTr ? "Kurs Seçimi" : "انتخاب دوره"}>
+        <option>{isTr ? "Kurs Seçimi" : "انتخاب دوره"}</option>
+        <option>{isTr ? "10 Ders Online Konuşma" : "مکالمه ۱۰ جلسه‌ای آنلاین"}</option>
+        <option>{isTr ? "İstanbul Yüz Yüze Sınıf" : "کلاس حضوری استانبول"}</option>
+        <option>{isTr ? "İş Türkçesi" : "ترکی بیزینسی"}</option>
+        <option>{isTr ? "Eğitim Paketleri" : "پکیج‌های آموزشی"}</option>
+        <option>{isTr ? "Destek" : "پشتیبانی"}</option>
+      </select></div>
+      {showMessage && <div className="field full"><label htmlFor={`message-${source}`}>{isTr ? "Mesajınız" : "پیام شما"}</label><textarea id={`message-${source}`} name="message" placeholder={isTr ? "Sorunuzu veya detayları yazın..." : "سؤال یا توضیحات خود را بنویسید..."} /></div>}
       {status && <div className={`form-status ${status.type}`} role="status">{status.text}</div>}
-      <div className="field full"><button className={`btn ${dark ? "btn-light" : "btn-primary"} form-submit`} disabled={pending}>{pending ? <span className="spinner" /> : <>ثبت درخواست مشاوره <ArrowLeft size={17} /></>}</button></div>
+      <div className="field full"><button className={`btn ${dark ? "btn-light" : "btn-primary"} form-submit`} disabled={pending}>{pending ? <span className="spinner" /> : <>{isTr ? "Danışmanlık Talebi Gönder" : "ثبت درخواست مشاوره"} <DirArrow size={17} /></>}</button></div>
     </form>
   );
 }

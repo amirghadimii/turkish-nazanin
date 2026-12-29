@@ -13,6 +13,7 @@ export async function POST(request: Request) {
     const email = String(body.email ?? "").trim();
     if (name.length < 3) return Response.json({ message: "نام و نام خانوادگی را کامل وارد کنید." }, { status: 400 });
     if (!isValidPhone(phone)) return Response.json({ message: "شماره همراه معتبر نیست." }, { status: 400 });
+    if (!db) return Response.json({ message: "در نسخه نمایشی، ورود حساب کاربری غیرفعال است؛ برای ثبت‌نام در دایرکت @turkish_nazaniin پیام دهید." }, { status: 503 });
     const existing = await db.select().from(users).where(eq(users.phone, phone)).limit(1);
     const user = existing[0] ?? (await db.insert(users).values({ name, phone, email: email || null }).returning())[0];
     const id = randomUUID();
@@ -27,7 +28,7 @@ export async function POST(request: Request) {
 export async function DELETE() {
   const store = await cookies();
   const id = store.get("lingano_session")?.value;
-  if (id) await db.delete(authSessions).where(eq(authSessions.id, id));
+  if (id && db) await db.delete(authSessions).where(eq(authSessions.id, id));
   store.delete("lingano_session");
   return Response.json({ ok: true });
 }
